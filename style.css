@@ -1091,3 +1091,31 @@ section{padding:11rem 7% 7rem;min-height:auto;scroll-margin-top:7rem}
 .portifio-layer h4{margin:0}
 @media(max-width:900px){.about-principles{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.about-principles{grid-template-columns:1fr}.principle-card{padding:1.6rem}}
+
+
+/* Founder profile built from the updated CV */
+.profile-page{max-width:120rem;margin:0 auto}
+.profile-hero{max-width:88rem;margin:0 auto 3rem;text-align:center}
+.profile-hero .heading{text-align:center;margin:1rem 0}
+.profile-role{font-size:2rem;color:#70bdff;font-weight:600;margin:1rem 0}
+.profile-summary{max-width:78rem;margin:1.5rem auto;color:var(--mx-muted);font-size:1.6rem;line-height:1.9}
+.profile-actions{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:2.5rem}
+.profile-contact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem;margin:3rem auto 5rem}
+.profile-panel{background:linear-gradient(145deg,#142238,#101a2b);border:1px solid var(--mx-line);border-radius:1.6rem;padding:2.2rem}
+.profile-contact a{display:block;color:#dce7f5;font-size:1.25rem;overflow-wrap:anywhere}
+.profile-label,.profile-date{display:block;color:#70bdff;font-size:1.2rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7rem}
+.profile-section{padding:3rem 0 1rem;min-height:0}
+.profile-section>.heading{text-align:left;margin:1rem 0 2.5rem}
+.profile-skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+.profile-panel h3{font-size:1.8rem;margin:0 0 .8rem;color:var(--mx-text)}
+.profile-panel p,.profile-panel li{font-size:1.4rem;line-height:1.8;color:var(--mx-muted)}
+.profile-entry{margin-bottom:1.4rem}
+.profile-org{color:#70bdff!important;font-weight:600}
+.profile-entry ul{padding-left:2rem;margin-top:1rem}
+.profile-tags{color:#70bdff!important;font-weight:600}
+.profile-inline-link{display:inline-block;margin-top:1rem;color:#70bdff;font-size:1.35rem;font-weight:600}
+.profile-inline-link i{margin-left:.5rem}
+.profile-note{margin-top:1.2rem;color:#70bdff!important}
+.profile-final{padding-bottom:2rem}
+@media(max-width:900px){.profile-contact{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.profile-contact,.profile-skill-grid{grid-template-columns:1fr}.profile-panel{padding:1.8rem}.profile-hero .heading{font-size:4rem}.profile-actions{align-items:stretch}.profile-actions .btn{margin:0}}
