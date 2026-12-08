@@ -1,9 +1,6 @@
 [submodule "cara-website"]
 	path = cara-website
-	url = git@github.com:colinkamanda/cara-website.git
-[submodule "weather-App"]
-	path = weather-App
-	url = git@github.com:colinkamanda/weather-App.git
+	url = https://github.com/colinkamanda/cara-website.git
 [submodule "MyWeatherAPP"]
 	path = MyWeatherAPP
-	url = git@github.com:colinkamanda/MyWeatherAPP.git
+	url = https://github.com/colinkamanda/MyWeatherAPP.git
