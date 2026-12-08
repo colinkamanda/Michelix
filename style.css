@@ -1013,3 +1013,67 @@ section{padding:11rem 7% 7rem;min-height:auto;scroll-margin-top:7rem}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Refined Michelix identity and shared detail-page system */
+.logo{display:inline-flex;align-items:center;gap:.02em;font-weight:800;letter-spacing:-.065em;text-decoration:none}
+.logo span{display:inline-flex;align-items:center;justify-content:center;color:#07111f;background:linear-gradient(135deg,#70bdff,#328cff);border-radius:.28em;padding:0 .16em;margin:0 .025em;box-shadow:0 .3rem 1.2rem rgba(77,163,255,.24);transform:skew(-7deg)}
+.header{z-index:1000}
+#menu-icon{background:transparent;border:0;color:#e8eef8}
+.dropbtn{background:transparent!important;color:#dce7f5!important;border:0;cursor:pointer;font-family:inherit;font-weight:500}
+.dropdown{position:relative}
+.dropdown-content{z-index:1100}
+.dropdown-content a{display:block;padding:1rem 1.4rem;color:#dce7f5}
+.dropdown-content a:hover{background:#1b2c45;color:#70bdff}
+.btn-secondary{margin-left:1rem;background:transparent;border:1px solid rgba(112,189,255,.45);color:#dce7f5;box-shadow:none}
+.btn-secondary:hover{background:rgba(77,163,255,.12)}
+.section-intro{max-width:72rem;margin:0 auto 3.5rem;text-align:center}
+.eyebrow{font-size:1.3rem;letter-spacing:.18em;text-transform:uppercase;color:#70bdff;font-weight:700}
+.section-copy{font-size:1.6rem;line-height:1.8;color:var(--mx-muted);max-width:62rem;margin:1.2rem auto}
+.products{background:linear-gradient(180deg,#0b1220,#0e192a)}
+.products-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.8rem}
+.product-card{display:flex;flex-direction:column;align-items:flex-start;min-height:25rem;padding:2.6rem;background:linear-gradient(145deg,#142238,#101a2b);border:1px solid var(--mx-line);border-radius:1.8rem;color:var(--mx-text);text-decoration:none;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.product-card:hover{transform:translateY(-.7rem);border-color:rgba(77,163,255,.65);box-shadow:0 1.5rem 4rem rgba(0,0,0,.2)}
+.product-icon{display:grid;place-items:center;width:4.8rem;height:4.8rem;border-radius:1.3rem;background:rgba(77,163,255,.13);color:#70bdff;font-size:2rem;margin-bottom:1.8rem}
+.product-card h3{font-size:1.9rem;margin-bottom:.8rem}
+.product-card p{font-size:1.4rem;line-height:1.7;color:var(--mx-muted);margin-bottom:2rem}
+.product-link{margin-top:auto;color:#70bdff;font-size:1.3rem;font-weight:600}
+.product-link i{margin-left:.5rem}
+.home-content{animation:mx-rise .85s cubic-bezier(.2,.75,.25,1) both}
+.home-img{animation:mx-float 6s ease-in-out infinite}
+@keyframes mx-rise{from{opacity:0;transform:translateY(2.4rem)}to{opacity:1;transform:translateY(0)}}
+@keyframes mx-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.2rem)}}
+.motion-reveal{opacity:0;transform:translateY(2.2rem);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.25,1)}
+.motion-reveal.is-visible{opacity:1;transform:translateY(0)}
+/* Consistent styling for the existing service detail pages */
+.web-development,.Mobile,.graphic,.maintenance,.cv{min-height:78vh;padding:13rem 7% 7rem;background:radial-gradient(ellipse at 85% 15%,rgba(45,125,210,.18),transparent 36%),#0b1220!important;color:var(--mx-text)}
+.web-development .heading,.Mobile .heading,.graphic .heading,.maintenance .heading,.cv h1{font-size:clamp(3.4rem,5vw,5rem);text-align:left;color:var(--mx-text);padding-bottom:3rem}
+.web-content,.mobile-content,.graphic-content,.maintenance-content,.cv-content{max-width:110rem;margin:0 auto 3rem;padding:3rem;background:rgba(17,28,46,.86);border:1px solid var(--mx-line);border-radius:2rem;box-shadow:0 2rem 5rem rgba(0,0,0,.16)}
+.web-content p,.mobile-content p,.graphic-content p,.maintenance-content p{font-size:1.6rem;line-height:1.9;color:#c3d0e2;text-align:left}
+.web-content strong,.mobile-content strong,.graphic-content strong,.maintenance-content strong{color:#70bdff}
+.mobile-content{display:flex;align-items:center;gap:3rem;max-width:110rem}
+.mobile-content img,.maintenance-content img{width:min(35%,34rem);height:auto;object-fit:cover;border-radius:1.4rem;border:1px solid var(--mx-line)}
+.mobile-content i{font-size:4rem;color:#70bdff}
+.graphic-content{max-width:100rem}
+.maintenance-content{align-items:flex-start;gap:3rem}
+.maintenance-content img{width:min(32%,32rem);padding:0;margin:0}
+.cv-content object{width:100%;min-height:75vh;border:0;border-radius:1rem;background:#fff}
+.footer{background:#070d17;border-top:1px solid var(--mx-line)}
+.footer .logo{font-size:inherit}
+@media(max-width:900px){
+ .products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mobile-content,.maintenance-content{flex-direction:column}
+ .mobile-content img,.maintenance-content img{width:100%;max-width:42rem}
+ .web-development,.Mobile,.graphic,.maintenance,.cv{padding:12rem 5% 5rem}
+}
+@media(max-width:600px){
+ .products-grid{grid-template-columns:1fr}
+ .product-card{min-height:0}
+ .web-content,.mobile-content,.graphic-content,.maintenance-content,.cv-content{padding:2rem}
+ .cv-content object{min-height:55vh}
+ .btn-secondary{margin:1rem 0 0}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-content,.home-img{animation:none!important}
+ .motion-reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
