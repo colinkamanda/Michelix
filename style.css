@@ -1077,3 +1077,17 @@ section{padding:11rem 7% 7rem;min-height:auto;scroll-margin-top:7rem}
  .home-content,.home-img{animation:none!important}
  .motion-reveal{opacity:1!important;transform:none!important;transition:none!important}
 }
+
+
+/* About section: mission, vision and values */
+.about-principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin:2.4rem 0 2.8rem}
+.principle-card{padding:1.7rem;background:linear-gradient(145deg,#142238,#101a2b);border:1px solid var(--mx-line);border-radius:1.4rem}
+.principle-label{display:block;color:#70bdff;font-size:1.25rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.8rem}
+.about-content .principle-card p{font-size:1.25rem;line-height:1.7;color:var(--mx-muted);margin:0;text-align:left}
+.about-content .principle-card p strong{color:#70bdff}
+.portifio .section-intro{margin-bottom:3.5rem}
+.portifio .section-intro .heading{text-align:center}
+.portifio-layer p{font-size:1.35rem;color:#e5efff;line-height:1.6;margin:.4rem 0 1.2rem}
+.portifio-layer h4{margin:0}
+@media(max-width:900px){.about-principles{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.about-principles{grid-template-columns:1fr}.principle-card{padding:1.6rem}}
