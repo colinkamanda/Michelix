@@ -1,43 +1,30 @@
-const btnEL= document.getElementById("btn");
-const quoteEl= document.getElementById("quote");
-const AuthorEl= document.getElementById("author")
-const nameEL = document.getElementById("name")
+const btnEl = document.getElementById("btn");
+const quoteEl = document.getElementById("quote");
+const authorEl = document.getElementById("author");
 
-const urlApi ="https://api.quotable.io/random"
+const urlApi = "https://api.quotable.io/random";
 
-async function getQuote(quotes){
+async function getQuote() {
+    authorEl.style.display = "none";
+    quoteEl.textContent = "Getting quote...";
+    btnEl.textContent = "Loading...";
+    btnEl.disabled = true;
 
-try {
-    AuthorEl.style.display ="none";
-    quoteEl.innerText ="Geting quote...";
-    btnEL.innerText="Loading..."
-    btnEL.disabled =true
-   
-   
-    const response = await fetch(urlApi)
-    const data = await response.json()
-    quoteEl.innerText = data.content;
-    AuthorEl.innerText =" ~ " + data.author;
-    AuthorEl.style.display = "block";
-    btnEL.innerText="Get Quote"
-    btnEL.disabled =false
-    // console.log(data;)
-   
+    try {
+        const response = await fetch(urlApi);
+        if (!response.ok) throw new Error("Quote service unavailable");
+        const data = await response.json();
+        if (!data.content) throw new Error("No quote returned");
 
-} catch (error) {
-    // console.log(error)
-    quoteEl.innerText="An error happened, try again "
-    // btnEL.innerText="Get Quote"
-    // btnEL.disabled =false
-}
-    
-
+        quoteEl.textContent = data.content;
+        authorEl.textContent = " ~ " + (data.author || "Unknown");
+        authorEl.style.display = "block";
+    } catch (error) {
+        quoteEl.textContent = "Couldn't load a quote. Please try again.";
+    } finally {
+        btnEl.textContent = "Get Quote";
+        btnEl.disabled = false;
+    }
 }
 
-
-
-
-btnEL.addEventListener("click", (e)=>{
-    getQuote(e.target.value)
-
-})
+btnEl.addEventListener("click", getQuote);
