@@ -1,295 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Michelix</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="assets/css/all.css">
-   
-    <!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Font+Name"> -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Michelix is a founder-led technology and digital innovation studio creating websites, software, creative experiences and useful digital products.">
+  <meta name="theme-color" content="#0b1220">
+  <title>Michelix | Technology &amp; Digital Innovation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/css/all.css">
 </head>
 <body>
-    <header class="header">
-
-        <a href="index.html" class="logo">Mi<span>c</span>helix</a>
-        <i class="fa fa-bars" id="menu-icon"></i>
-        <!-- <i class="fa fa-x" id="menu-icon"></i> -->
-        <nav class="navbar">
-            <a href="#home" class="active">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#portifio">Portifolio</a>
-         
-
-            <div class="dropdown">
-                <button class="dropbtn">Applications</button>
-                <div class="dropdown-content">
-                    <a href="anime pic generator/index.html" target="_blank">Michelix fox Pics Generator</a>
-                    <a href="english dictionary/index.html" target="_blank">Michelix English Dictionary</a>
-                    <!-- <a href="mjoke/index.html" target="_blank">Michelix Jokes</a> -->
-                    <a href="Random Emoji/index.html" target="_blank">Michelix Random Emoji</a>
-                    <a href="Random Quote Generator/index.html" target="_blank">Michelix Random Quote Generator</a>
-                    <a href="scientific calculator/index.html" target="_blank">Michelix Scientific calculator</a>
-                    <a href="temperature convertor/index.html" target="_blank">Michelix Temperature Convertor</a>
-                    <a href="https://colinkamanda.github.io/MyWeatherAPP/" target="_blank">Michelix Weather APP</a>
-                </div>
-            </div>
-            <a href="#contact">Contact</a>
-        </nav>
-
-   
-
-    </header>
-
-<!-- home section design -->
-
-<section class="home" id="home">
-    <div class="home-content">
-        <h3>Hello, It's Me</h3>
-        <h1>Michel Kamanda</h1>
-        <h3>your <span class="multi-text"></span></h3>
-        <p> <a href="index.html" class="logo">Mi<span>c</span>helix</a> It's my personnel Website, where you can found all my projects.
-             Also It helps Coachers, trainers, authors, and creatives to create winning website, with the proffesional
-             design, attract visitors and convert leads into customers to grow their bussinesses.
-             
-        </p>
-        <div class="socio-media">
-            <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook"></i></a>
-            <a href="#"><i class="fa-brands fa-twitter"></i></a>
-            <a href="#"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://www.linkedin.com/in/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+  <header class="header">
+    <a href="#home" class="logo" aria-label="Michelix home">Mi<span>c</span>helix</a>
+    <button id="menu-icon" class="fa fa-bars" type="button" aria-label="Open navigation" aria-expanded="false"></button>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portifio">Projects</a>
+      <div class="dropdown">
+        <button class="dropbtn" type="button">Products <i class="fa fa-chevron-down" aria-hidden="true"></i></button>
+        <div class="dropdown-content">
+          <a href="anime pic generator/index.html" target="_blank" rel="noopener">Fox Pics Generator</a>
+          <a href="english dictionary/index.html" target="_blank" rel="noopener">English Dictionary</a>
+          <a href="Random Emoji/index.html" target="_blank" rel="noopener">Random Emoji</a>
+          <a href="Random Quote Generator/index.html" target="_blank" rel="noopener">Random Quote Generator</a>
+          <a href="scientific calculator/index.html" target="_blank" rel="noopener">Scientific Calculator</a>
+          <a href="temperature convertor/index.html" target="_blank" rel="noopener">Temperature Converter</a>
+          <a href="https://colinkamanda.github.io/MyWeatherAPP/" target="_blank" rel="noopener">Weather App</a>
         </div>
-        <a href="CV.html" class="btn">Download CV</a>
-    
-        
-    </div>
-    <div class="home-img">
-        <img src="images/my portifio img1.png" alt="">
-    </div>
-</section>
-<!-- about section design -->
+      </div>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-<section class="about" id="about">
-    <div class="about-img">
-        <img src="images/my portifio img2.png" alt="">
-    </div>
-    <div class="about-content">
-        <h2 class="heading">About <span>Me</span></h2>
-        <!-- <h3>Frontend Developer</h3> -->
-        <p>I am a Frontend Developer of <span>Mi<strong>C</strong>helix</span> and <span>Mic<strong>DAM</strong> FoodApp</span>, 
-            with experience in IT, Graphic Design, Mobile Development and Maintenance
-            in both Software and Hardware. <br>I am fueled with the passion to solve problems through code writting and
-            technology.
-       </p>
-
-            <div class="pop-up" id="pop-up">
-                <p>
-                    I consider myself "Forever Student," eager to always advance in academics especially
-                    in Computer Management, devOps and Computer science. <br>
-                   <br> My hunger for knowledge and determination to solve problems and to turn informations into 
-                    action
-                    has contributed a lot to most of my recent projects (works). <br> <br>
-                    my believes/mindset in the workplace is Key to my success.
-                    Apart from coding, I spend my leisure time entertaining myself with Sports and
-                    music. <br> <br>
-                    <strong>My Experience</strong> <br> <br>
-                    I have 3+ years experience in IT, software development and graphic design. I'm currently working
-                    as a freelancer and I'm open for jobs. Reach out to me 
-                    <a href="mailto:colinmichelkamanda07@gmail.com "><span>colinmichelkamanda07@gmail.com</span></a>
-                </p>
-                <!-- <a href="#" class="btn" id="btn-pop">Read More</a> -->
-               
-            </div>
-            <button class="btn" id="btn-pop">Read More</button>
-    </div>
-</section>
-
-<!-- services section design -->
-
-<section class="Services" id="services">
-<h2 class="heading">Our <span>Services</span></h2>
-<div class="services-container">
-    <div class="services-box">
-        <i class="	fas fa-code"></i>
-        <h3>Web Development</h3>
-        <p>Michelix helps Clients to grow and boost their business with beautifully designed Website.
-            Also helps Coaches trainers, authors and creatives to create winning website, develop high 
-            convert leads into customers to grow their bussinesses. we serve to the clients from Various 
-            segments of industry.
-        </p>
-            <a href="webdev.html" class="btn">Read More</a>
-    </div>
-    <div class="services-box">
-        <i class="fa-solid fa-mobile-screen"></i>
-        <h3>Mobile Application</h3>
-        <p>Michelix refer to the creation of software Applications 
-            that are designed to run on Mobile devices, such as smartphones and tablests..
-            Mobile apps can let users set up their preferences at the start, based on which users can get served with customized
-            content. apps can also track customer engagement and...</p>
-            <a href="mobile.html" class="btn">Read More</a>
-    </div>
-    <div class="services-box">
-        <i class="fa-solid fa-paint-roller"></i>
-        <h3>Graphic Designer</h3>
-        <p>
-           Graphic design is more than just aesthetics, It's a form of communication between your bussiness
-           and your audience. bussinesses use graphics in every stage of the marketing funnel to inform,
-           engage, and eventually persuade prospective customers to make a purchase or take a desired action.
-
-        </p>
-            <a href="graphic.html" class="btn">Read More</a>
-    </div>
-    <div class="services-box">
-        <i class="fa-solid fa-screwdriver-wrench"></i>
-        <h3>Maintenance</h3>
-        <p>PC hardware maintenance primarily involves cleaning, repairing, testing, and upgrading
-            the physical components of your computer. The components that requires inspection during
-            maintenance are <strong>CPU fan and heatsink, RAM components, 
-            storage components, screws, power supply, Keyboard and mouse, expansions cards,
-        cabling-analyses</strong>
-        </p>
-            <a href="maintenance.html" class="btn">Read More</a>
-    </div>
-</div>
-</section>
- <!-- portifio section design -->
- <section class="portifio" id="portifio">
-<h2 class="heading">Latest <span>Project</span></h2>
-<div class="portifio-container">
-    <div class="portifio-box">
-        <img src="images/ecom.jpg" alt="">
-        <div class="portifio-layer">
-            <h4>Cara website</h4>
-            <!-- <p>MicDAM it's a web food app that have different Africa 
-                countries dishes that gives people the freedom and choice 
-                to place an order at virtually any time, from anywhere, 
-                saving the time and resources typically spent on travelling 
-                to pick up a meal. </p> -->
-                <a href= "https://colinkamanda.github.io/cara-website/" target="_blank" class="btn"><i class="fa fa-external-link"></i></a>
-
-            </div>
-
-    </div>
-    <div class="portifio-box">
-        <img src="images/weather app.jpg" alt="">
-        <div class="portifio-layer">
-            <h4>Weather webApp</h4>
-            <!-- <p>MicDAM it's a web food app that have different Africa 
-                countries dishes that gives people the freedom and choice 
-                to place an order at virtually any time, from anywhere, 
-                saving the time and resources typically spent on travelling 
-                to pick up a meal. </p> -->
-                <a href="https://colinkamanda.github.io/MyWeatherAPP/" target="_blank" class="btn"><i class="fa fa-external-link"></i></a>
+  <main>
+    <section class="home" id="home">
+      <div class="home-content">
+        <h3>Technology &amp; Digital Innovation</h3>
+        <h1>We turn ideas into <span>digital solutions.</span></h1>
+        <h3>Imagine. Create. Innovate.</h3>
+        <p>Michelix is a founder-led technology and digital innovation studio building thoughtful digital experiences, custom software and useful products for businesses and individuals.</p>
+        <a href="#services" class="btn">Explore what we do</a>
+        <div class="socio-media" aria-label="Social links">
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
         </div>
-    </div>
-    <div class="portifio-box">
-        <img src="images/latest project img1.jpg" alt="">
-        <div class="portifio-layer">
-            <h4>MicDAM webApp</h4>
-            <!-- <p>MicDAM it's a web food app that have different Africa 
-                countries dishes that gives people the freedom and choice 
-                to place an order at virtually any time, from anywhere, 
-                saving the time and resources typically spent on travelling 
-                to pick up a meal. </p> -->
-                <!-- <a href="#" class="btn"><i class="fa fa-external-link"></i></a> -->
-        </div>
-    </div>
-    <div class="portifio-box">
-        <img src="images/community bApp.jpg" alt="">
-        <div class="portifio-layer">
-            <h4>COMMUNITY VILAGE BANK</h4>
-            <!-- <p>MicDAM it's a web food app that have different Africa 
-                countries dishes that gives people the freedom and choice 
-                to place an order at virtually any time, from anywhere, 
-                saving the time and resources typically spent on travelling 
-                to pick up a meal. </p> -->
-                <!-- <a href="#" class="btn"><i class="fa fa-external-link"></i></a> -->
-        </div>
-    </div>
-   
-   
+      </div>
+      <div class="home-img">
+        <img src="images/my portifio img1.png" alt="Michelix digital technology illustration">
+      </div>
+    </section>
 
-</div>
- </section>
-<!-- contact section design -->
-<section class="contact" id="contact">
-<h2 class="heading">Contact <span>Me!</span></h2>
-<form action="#">
-    <div class="input-box">
-        <div class="input-field field">
-            <input type="text" placeholder="Full Name" 
-            id="name" class="item" autocomplete="off">
-            <div class="error-text">Full Name can't be blank</div>
-        </div>
-        <div class="input-field field">
-            <input type="text" placeholder="Email Adress" 
-            id="email" class="item" autocomplete="off">
-            <div class="error-text email">Email can't be blank</div>
-        </div>
-    </div>
-    <div class="input-box">
-        <div class="input-field field">
-            <input type="number" placeholder="Phone Number" 
-            id="phone" class="item" autocomplete="off">
-            <div class="error-text">Phone Number can't be blank</div>
-        </div>
-        <div class="input-field field">
-            <input type="text" placeholder="Subject" 
-            id="subject" class="item" autocomplete="off">
-            <div class="error-text">Subject can't be blank</div>
-        </div>
-    </div>
-    <div class="textarea-field field">
-        <textarea name="" id="message" cols="30" rows="10"
-        placeholder="Type your message here!" class="item" autocomplete="off"></textarea>
-        <div class="error-text">Message can't be blank</div>
-    </div>
-    <button type="submit">Send Message</button>
-   
-</form>
-</section>
+    <section class="about" id="about">
+      <div class="about-img"><img src="images/my portifio img2.png" alt="Creative technology workspace"></div>
+      <div class="about-content">
+        <h2 class="heading">About <span>Michelix</span></h2>
+        <p>Michelix is an independent, founder-led technology and digital innovation brand founded by Michel Kamanda. We bring together software development, creative design and practical IT services to help turn ideas into useful digital experiences.</p>
+        <p>Our work is guided by curiosity, creativity, integrity and a commitment to continuous learning. We believe technology should be accessible, purposeful and designed around the people who use it.</p>
+        <p><strong>Founder &amp; Lead Developer:</strong> Michel Kamanda</p>
+        <a href="#contact" class="btn">Let's work together</a>
+      </div>
+    </section>
 
-<!-- <section class="contact" id="contact">
-    <h2 class="heading">Contact <span>Me!</span></h2>
+    <section class="Services" id="services">
+      <h2 class="heading">What we <span>do</span></h2>
+      <div class="services-container">
+        <article class="services-box">
+          <i class="fas fa-code" aria-hidden="true"></i>
+          <h3>Digital Solutions</h3>
+          <p>Responsive websites, web applications and custom software that help organizations and individuals work, connect and grow.</p>
+          <a href="webdev.html" class="btn">Learn more</a>
+        </article>
+        <article class="services-box">
+          <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+          <h3>App Development</h3>
+          <p>Useful, intuitive digital tools and application experiences designed around real user needs and everyday challenges.</p>
+          <a href="mobile.html" class="btn">Learn more</a>
+        </article>
+        <article class="services-box">
+          <i class="fa-solid fa-paint-roller" aria-hidden="true"></i>
+          <h3>Creative Studio</h3>
+          <p>Graphic design, visual identity and interface design that make brands clearer, more consistent and memorable.</p>
+          <a href="graphic.html" class="btn">Learn more</a>
+        </article>
+        <article class="services-box">
+          <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+          <h3>IT Services</h3>
+          <p>Practical troubleshooting, computer maintenance and ongoing technical support for software and hardware.</p>
+          <a href="maintenance.html" class="btn">Learn more</a>
+        </article>
+      </div>
+    </section>
 
+    <section class="portifio" id="portifio">
+      <h2 class="heading">Selected <span>projects</span></h2>
+      <div class="portifio-container">
+        <article class="portifio-box">
+          <img src="images/ecom.jpg" alt="Cara ecommerce website preview" loading="lazy">
+          <div class="portifio-layer"><h4>Cara — E-commerce Website</h4><a href="https://colinkamanda.github.io/cara-website/" target="_blank" rel="noopener" aria-label="View Cara project"><i class="fa fa-external-link"></i></a></div>
+        </article>
+        <article class="portifio-box">
+          <img src="images/weather app.jpg" alt="Weather web application preview" loading="lazy">
+          <div class="portifio-layer"><h4>Weather Web App</h4><a href="https://colinkamanda.github.io/MyWeatherAPP/" target="_blank" rel="noopener" aria-label="View Weather app"><i class="fa fa-external-link"></i></a></div>
+        </article>
+        <article class="portifio-box">
+          <img src="images/latest project img1.jpg" alt="MicDAM food application preview" loading="lazy">
+          <div class="portifio-layer"><h4>MicDAM — Food App</h4></div>
+        </article>
+        <article class="portifio-box">
+          <img src="images/community bApp.jpg" alt="Community Village Bank project preview" loading="lazy">
+          <div class="portifio-layer"><h4>Community Village Bank</h4></div>
+        </article>
+      </div>
+    </section>
 
-    <form action="#">
+    <section class="contact" id="contact">
+      <h2 class="heading">Let's talk <span>about your idea</span></h2>
+      <p style="font-size:1.6rem;color:#a9b7ca;text-align:center;margin-bottom:2rem">Tell us what you're looking to build, improve or create.</p>
+      <form id="contact-form">
         <div class="input-box">
-            <input type="text" placeholder="Full Name" id="name" class="item" autocomplete="off">
-            <div class="error-text">Full name can't be blank</div>
-            <input type="text" placeholder="Email Adress" id="email" class="item" autocomplete="off">
-            <div class="error-text">Email Adress can't be blank</div>
+          <div class="input-field field"><input type="text" placeholder="Full name" id="name" class="item" autocomplete="name" required><div class="error-text">Please enter your name.</div></div>
+          <div class="input-field field"><input type="email" placeholder="Email address" id="email" class="item" autocomplete="email" required><div class="error-text">Please enter a valid email address.</div></div>
         </div>
         <div class="input-box">
-            <input type="number" placeholder="Mobile Number" id="phone" class="item" autocomplete="off">
-            <div class="error-text">Phone Number can't be blank</div>
-            <input type="text" placeholder="Email Subject" id="Subject" class="item" autocomplete="off">
-            <div class="error-text">Subject can't be blank</div>
+          <div class="input-field field"><input type="text" placeholder="Subject" id="subject" class="item" required><div class="error-text">Please add a subject.</div></div>
+          <div class="input-field field"><input type="tel" placeholder="Phone (optional)" id="phone" class="item" autocomplete="tel"></div>
         </div>
-        <textarea name="" id="Message" cols="30" rows="10" placeholder="Your Message"
-         class="item" autocomplete="off"></textarea>
-         <div class="error-text">Message can't be blank</div>
-        <button type="submit" class="btn">Send Message</button>
-    </form>
-</section> -->
-<footer class="footer">
+        <div class="textarea-field field"><textarea id="message" rows="7" placeholder="Tell us a little about your project..." class="item" required></textarea><div class="error-text">Please enter a message.</div></div>
+        <button type="submit">Prepare email <i class="fa fa-arrow-right" aria-hidden="true"></i></button>
+        <p id="form-note" role="status" style="font-size:1.3rem;color:#a9b7ca;margin-top:1.5rem">Your email app will open with your message ready to send.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
     <div class="footer-text">
-        <p>Copyriht &copy; 2023 by Michel kamanda | All Rights Reserved.</p>
-
-        <div class="footer-iconTop">
-            <a href="#"><i class="fas fa-arrow-up"></i></a>
-        </div>
+      <p>&copy; <span id="year"></span> Michelix. All rights reserved.</p>
+      <div class="footer-iconTop"><a href="#home" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a></div>
     </div>
-</footer>
-
-<!-- <script src="https://unpkg.com/Scrollreveal"></script> -->
-<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="https://smtpjs.com/v3/smtp.js">
-</script>
-    <script src="script.js" defer></script>
-    
-
+  </footer>
+  <script src="script.js" defer></script>
 </body>
 </html>
