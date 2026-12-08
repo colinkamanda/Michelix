@@ -49,3 +49,5 @@ p,.info-text,.emoji-name,.author{color:#b9c8da}
 .michelix-home-link{color:#dce7f5!important;background:#111c2e!important}
 @media(max-width:600px){.container{padding:1.8rem!important;width:100%!important}.btns .row button{max-width:13vw}}
 @media(prefers-reduced-motion:reduce){button,.btn,.michelix-home-link{transition:none!important}}
+
+body{height:auto!important;min-height:100vh!important;overflow:visible!important}
