@@ -1119,3 +1119,36 @@ section{padding:11rem 7% 7rem;min-height:auto;scroll-margin-top:7rem}
 .profile-final{padding-bottom:2rem}
 @media(max-width:900px){.profile-contact{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.profile-contact,.profile-skill-grid{grid-template-columns:1fr}.profile-panel{padding:1.8rem}.profile-hero .heading{font-size:4rem}.profile-actions{align-items:stretch}.profile-actions .btn{margin:0}}
+
+
+/* Mobile homepage refinement: lead with the message, then the founder portrait */
+@media(max-width:600px){
+  .home{
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-start;
+    gap:2.4rem;
+    padding-top:10rem;
+    padding-bottom:5rem;
+  }
+  .home-content{
+    order:1;
+    width:100%;
+    max-width:none;
+    margin:0;
+  }
+  .home-img{
+    order:2;
+    display:flex;
+    justify-content:center;
+    align-self:stretch;
+    width:100%;
+    margin:0;
+  }
+  .home-img img{
+    display:block;
+    width:min(58vw,28rem);
+    max-width:100%;
+    margin:0;
+  }
+}
