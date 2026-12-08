@@ -1,4 +1,4 @@
-// Michelix navigation and contact form
+// Michelix site interactions — kept lightweight and dependency-free.
 document.addEventListener("DOMContentLoaded", () => {
   const menuIcon = document.querySelector("#menu-icon");
   const navbar = document.querySelector(".navbar");
@@ -23,6 +23,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const year = document.querySelector("#year");
   if (year) year.textContent = new Date().getFullYear();
 
+  // Reveal content as it enters the viewport; keep content visible if motion is reduced.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const revealItems = document.querySelectorAll(
+      ".about-img, .about-content, .services-box, .product-card, .portifio-box, .contact form"
+    );
+    revealItems.forEach((item) => item.classList.add("motion-reveal"));
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach((item) => observer.observe(item));
+  }
+
   const form = document.querySelector("#contact-form");
   if (form) {
     form.addEventListener("submit", (event) => {
@@ -34,7 +52,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const subject = document.querySelector("#subject").value.trim();
       const phone = document.querySelector("#phone").value.trim();
       const message = document.querySelector("#message").value.trim();
-
       const body = [
         "Name: " + name,
         "Email: " + email,
@@ -46,7 +63,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const mailto = "mailto:colinmichelkamanda07@gmail.com"
         + "?subject=" + encodeURIComponent(subject)
         + "&body=" + encodeURIComponent(body);
-
       const note = document.querySelector("#form-note");
       if (note) note.textContent = "Your email app should open now. Review the message and press Send to contact Michelix.";
       window.location.href = mailto;
