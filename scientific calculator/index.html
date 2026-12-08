@@ -109,13 +109,13 @@
             function unary() {
                 if (tokens[index] === "+") { index++; return unary(); }
                 if (tokens[index] === "-") { index++; return -unary(); }
-                return primary();
+                return power();
             }
             function power() {
-                const base = unary();
+                const base = primary();
                 if (tokens[index] === "^") {
                     index++;
-                    return Math.pow(base, power());
+                    return Math.pow(base, unary());
                 }
                 return base;
             }
