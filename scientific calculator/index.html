@@ -15,7 +15,7 @@
         
         <div class="display">
             
-            <input id="screen" type="text" placeholder="0" >
+            <input id="screen" type="text" placeholder="0" inputmode="decimal" autocomplete="off" aria-label="Calculator display">
             
         </div>
         <div class="btns">
@@ -56,75 +56,142 @@
                 <button onclick="pow()">x^y</button>
                 <button class="btn">0</button>
                 <button class="btn">.</button>
-                <button onclick="screen.value=eval(screen.value)" id="eval" class="btn">=</button>
+                <button type="button" id="eval">=</button>
                 <button class="btn">+</button>
             </div>
             
         </div>
     </div>
     <script>
-        var screen = document.querySelector('#screen');
-        var btn = document.querySelectorAll('.btn');
+        const screen = document.querySelector("#screen");
+        const numberButtons = document.querySelectorAll(".btn");
 
-        for (item of btn){
-            item.addEventListener('click', (e)=>{
-              var  btnItem=e.target.innerText;
-                // if(btnItem=="="){
-                //     btnItem='';
-                // }
-                switch (btnItem) {
-                    case "=":
-                    btnItem='';
-                        break;
-                
-                    default:
-                        break;
+        numberButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                screen.value += button.textContent.trim();
+                screen.focus();
+            });
+        });
 
-                        
+        function calculateExpression(expression) {
+            const tokens = [];
+            let position = 0;
+            while (position < expression.length) {
+                if (/\s/.test(expression[position])) {
+                    position++;
+                    continue;
                 }
-                
-                screen.value+=btnItem;
-               
-            })
-        }
-        
-        function sin(){
-                            screen.value=Math.sin(screen.value);
-                        }
-        function cos(){
-                            screen.value=Math.cos(screen.value);
-                        }
-        function tan(){
-                            screen.value=Math.tan(screen.value);
-                        }
-        function pow(){
-                            screen.value=Math.pow(screen.value,2);
-                        }
-        function sqrt(){
-                            screen.value=Math.sqrt(screen.value,2);
-                        }
-        function log(){
-                            screen.value=Math.log(screen.value);
-                        }
-        function pi(){
-                            screen.value=3.14159265359;
-                        }
-        function e(){
-                            screen.value=2.71828182846;
-                        }
-        function fact(){
-                            var i,num,f;
-                            f=1
-                            num=screen.value
-                            for (i=1;i<=num;i++){
-                                f=f*i;
-                                screen.value=f;
-                            }
-                        }
+                const rest = expression.slice(position);
+                const number = rest.match(/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?/i);
+                if (number) {
+                    tokens.push(Number(number[0]));
+                    position += number[0].length;
+                    continue;
+                }
+                if ("+-*/%^()".includes(expression[position])) {
+                    tokens.push(expression[position++]);
+                    continue;
+                }
+                throw new Error("Use numbers and calculator operators only.");
+            }
 
-        function backsp(){
-            screen.value=screen.value.substr(0,screen.value.length-1);
+            let index = 0;
+            function primary() {
+                const token = tokens[index++];
+                if (typeof token === "number") return token;
+                if (token === "(") {
+                    const value = addSubtract();
+                    if (tokens[index++] !== ")") throw new Error("Missing closing bracket.");
+                    return value;
+                }
+                throw new Error("Check the expression.");
+            }
+            function unary() {
+                if (tokens[index] === "+") { index++; return unary(); }
+                if (tokens[index] === "-") { index++; return -unary(); }
+                return primary();
+            }
+            function power() {
+                const base = unary();
+                if (tokens[index] === "^") {
+                    index++;
+                    return Math.pow(base, power());
+                }
+                return base;
+            }
+            function multiplyDivide() {
+                let value = power();
+                while (["*", "/", "%"].includes(tokens[index])) {
+                    const operator = tokens[index++];
+                    const right = power();
+                    if ((operator === "/" || operator === "%") && right === 0) {
+                        throw new Error("Cannot divide by zero.");
+                    }
+                    if (operator === "*") value *= right;
+                    if (operator === "/") value /= right;
+                    if (operator === "%") value %= right;
+                }
+                return value;
+            }
+            function addSubtract() {
+                let value = multiplyDivide();
+                while (tokens[index] === "+" || tokens[index] === "-") {
+                    const operator = tokens[index++];
+                    const right = multiplyDivide();
+                    value = operator === "+" ? value + right : value - right;
+                }
+                return value;
+            }
+
+            if (!tokens.length) throw new Error("Enter a calculation first.");
+            const result = addSubtract();
+            if (index !== tokens.length) throw new Error("Check the expression.");
+            if (!Number.isFinite(result)) throw new Error("Result is outside the supported range.");
+            return Number.parseFloat(result.toPrecision(12)).toString();
         }
+
+        function calculate() {
+            try {
+                screen.value = calculateExpression(screen.value);
+            } catch (error) {
+                screen.value = error.message;
+            }
+        }
+        function applyFunction(fn) {
+            try {
+                const value = Number(calculateExpression(screen.value));
+                const result = fn(value);
+                if (!Number.isFinite(result)) throw new Error("This operation is not defined for that value.");
+                screen.value = Number.parseFloat(result.toPrecision(12)).toString();
+            } catch (error) {
+                screen.value = error.message;
+            }
+        }
+        function sin() { applyFunction(value => Math.sin(value)); }
+        function cos() { applyFunction(value => Math.cos(value)); }
+        function tan() { applyFunction(value => Math.tan(value)); }
+        function log() { applyFunction(value => value > 0 ? Math.log10(value) : NaN); }
+        function sqrt() { applyFunction(value => value >= 0 ? Math.sqrt(value) : NaN); }
+        function pow() { screen.value += "^"; }
+        function pi() { screen.value += "3.141592653589793"; }
+        function e() { screen.value += "2.718281828459045"; }
+        function fact() {
+            applyFunction(value => {
+                if (!Number.isInteger(value) || value < 0 || value > 170) return NaN;
+                let result = 1;
+                for (let i = 2; i <= value; i++) result *= i;
+                return result;
+            });
+        }
+        function backsp() { screen.value = screen.value.slice(0, -1); }
+        function clearScreen() { screen.value = ""; }
+
+        document.querySelector("#ac").addEventListener("click", clearScreen);
+        document.querySelector("#eval").addEventListener("click", calculate);
+        screen.addEventListener("keydown", event => {
+            if (event.key === "Enter") { event.preventDefault(); calculate(); }
+            if (event.key === "Escape") clearScreen();
+        });
     </script>
     <a class="michelix-home-link" href="../index.html">← Back to Michelix</a>
 </body>
